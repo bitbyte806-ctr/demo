@@ -9,6 +9,8 @@ BIN="${1:-./aether-linux}"
 PORT=8091   # demo port; keeps clear of anything else on the box
 KEY="dem0key-demokey-demokey-demokey-demokey"
 DIR="$(cd "$(dirname "$0")" && pwd)"
+# Payloads may live in samples/ (git clone) or repo root (web upload)
+if [ -d "$DIR/samples" ]; then SAMPLES="$DIR/samples"; else SAMPLES="$DIR"; fi
 WORK="$(mktemp -d /tmp/aether-demo.XXXXXX)"
 trap 'kill $SRV_PID 2>/dev/null; rm -rf "$WORK"' EXIT
 
@@ -23,7 +25,7 @@ say "════════ AETHER INTEGRITY DEMO ════════"
 # ── 1. Start engine in evaluation mode (no license required) ────────────────
 cd "$WORK"   # engine writes ./logs/audit relative to CWD
 mkdir -p logs/audit config
-cp "$DIR/samples/demo-adapter-config.json" config/adapter_config.json
+cp "$SAMPLES/demo-adapter-config.json" config/adapter_config.json
 AETHER_PORT=$PORT AETHER_API_KEY=$KEY setsid nohup "$BIN" > "$WORK/engine.log" 2>&1 < /dev/null &
 SRV_PID=$!
 for i in $(seq 1 20); do
@@ -48,7 +50,7 @@ say "[1/4] Engine started ..................... healthy (evaluation mode)"
 tr() { # tr <name> <json-file>
   R=$(curl -s --max-time 10 -X POST "http://127.0.0.1:$PORT/api/v1/translate" \
       -H 'Content-Type: application/json' -H "x-api-key: $KEY" \
-      --data-binary @"$DIR/samples/$2")
+      --data-binary @"$SAMPLES/$2")
   echo "$R" | python3 -c "import sys,json;d=json.load(sys.stdin);exit(0 if d.get('success') else 1)" \
     || fail "translation failed: $1"
   say "      $1 ......... emitted"
