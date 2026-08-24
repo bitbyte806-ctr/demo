@@ -1,0 +1,12 @@
+{
+  "sourceProtocol": "SWIFT",
+  "destinationProtocol": "ACH",
+  "inputData": {
+    "sender": "BANKUS33XXX",
+    "receiver": "GLOBAL SAVINGS BANK",
+    "currency": "USD",
+    "amount": 15000,
+    "reference": "REF20260115001",
+    "description": "/RFB/INVOICE-9901"
+  }
+}

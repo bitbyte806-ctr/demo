@@ -1,0 +1,66 @@
+{
+  "_comment": "Minimal sanitized adapter config for the public demo \u2014 six rails, demo-only values. Aether never connects to any endpoint; these fields satisfy structure-emission validation.",
+  "SWIFT": {
+    "senderBIC": "DEMOBANKUS33XXX",
+    "receiverBIC": "DEMORECVGB2LXXX",
+    "messageType": "MT103",
+    "apiKey": "demo-swift-key-0001",
+    "endpoint": "https://api.swift.com/v1"
+  },
+  "ACH": {
+    "odfiId": "021000021",
+    "currency": "USD"
+  },
+  "FEDWIRE": {
+    "routingNumber": "021000021",
+    "recipientRouting": "026009593",
+    "originatorRouting": "021000021",
+    "inputSequenceNumber": "000001",
+    "businessFunctionCode": "CTR",
+    "senderRouting": "021000021",
+    "receiverRouting": "026009593",
+    "transmissionTimestamp": "2024-01-01T00:00:00Z"
+  },
+  "SEPA": {
+    "participantBIC": "DEMOBANKDEFFXXX",
+    "messageType": "SEPA_PAYMENT_REQUEST",
+    "senderBic": "DEMOBANKDEFFXXX",
+    "receiverBic": "DEMORECVDEFFXXX",
+    "senderIban": "DE12100000001234567890",
+    "receiverIban": "DE98999999999876543210"
+  },
+  "ISO8583": {
+    "hostEndpoint": "https://demo-acquirer-gateway.example.com",
+    "mti": "0200",
+    "processingCode": "000000",
+    "transmissionDateTime": "240101000000",
+    "stan": "000001",
+    "localTransactionTime": "000000",
+    "localTransactionDate": "0101",
+    "expirationDate": "2512",
+    "merchantType": "6011",
+    "posEntryMode": "012",
+    "posConditionCode": "00",
+    "terminalId": "TERM01",
+    "merchantNameLocation": "DEMO MERCHANT CITY US",
+    "additionalDataPrivate": "001",
+    "acquirerId": "ACQ12345678"
+  },
+  "MASTERCARD": {
+    "mastercardApiKey": "demo-mastercard-key-0001",
+    "messageType": "0200",
+    "processingCode": "000000",
+    "transmissionDate": "20240101000000",
+    "systemTraceAuditNumber": "000001",
+    "localTransactionTime": "000000",
+    "localTransactionDate": "0101",
+    "expirationDate": "2512",
+    "settlementDate": "0101",
+    "merchantType": "6011",
+    "acquirerId": "ACQ12345678",
+    "forwarderId": "FWD87654321",
+    "terminalId": "TERM01",
+    "merchantId": "MERCHANT123",
+    "merchantNameLocation": "DEMO MERCHANT CITY US"
+  }
+}

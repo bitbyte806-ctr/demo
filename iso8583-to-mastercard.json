@@ -1,0 +1,12 @@
+{
+  "sourceProtocol": "ISO8583",
+  "destinationProtocol": "MASTERCARD",
+  "inputData": {
+    "primaryAccountNumber": "4111111111111111",
+    "acquiringInstitutionId": "ACQ99998888",
+    "amountTransaction": "15000",
+    "currencyCodeTransaction": "840",
+    "systemTraceAuditNumber": "000001",
+    "description": "demo card rail"
+  }
+}
